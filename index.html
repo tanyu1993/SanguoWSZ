@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三国望神州 - 智能氪金顾问</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>三国望神州 智能氪金顾问</h1>
+            <p>基于当前资源 · 全档位自动推演 · 输出最优收益报告</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：仅保留基础资源输入 -->
+            <div class="sidebar">
+                <div class="card">
+                    <h2>1. 您的当前资源</h2>
+                    <div class="form-group">
+                        <label>现有金铢</label>
+                        <input type="number" id="init_jinzhu" value="20000">
+                    </div>
+                    <div class="form-group">
+                        <label>现有举才诏</label>
+                        <input type="number" id="init_tickets" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>现有副将碎片</label>
+                        <input type="number" id="init_fragments" value="0">
+                    </div>
+                    <p class="hint">系统将基于此基础，为您推演未来一年的资源流转。</p>
+                </div>
+
+                <!-- 数据备注区 -->
+                <div class="card data-note">
+                    <h2>ℹ️ 模拟基准</h2>
+                    <ul>
+                        <li>模拟时长：1年 (13个版本)</li>
+                        <li>模拟次数：每档位 2000 次</li>
+                        <li>资源模型：每版本免费获取约 85 抽 (参考官方1.1版本数据，已扣除一次性及不可循环资源)</li>
+                        <li>策略模型：自动应用最优解 (智能垫刀+低价抄底)</li>
+                        <li><a href="resource_ref.jpg" target="_blank">查看参考图片</a></li>
+                    </ul>
+                </div>
+
+                <button id="run_btn" onclick="runAnalysis()">生成年度规划报告</button>
+                <div id="loading" style="display:none;">正在并行推演 6 个氪金档位...</div>
+                <div class="progress-container" id="progress_container" style="display:none;">
+                    <div class="progress-bar" id="progress_bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- 右侧：结果区 -->
+            <div class="results-area" id="result_container" style="display:none;">
+                
+                <!-- 策略说明 (置顶) -->
+                <div class="advice-box">
+                    <h3>💡 本报告采用的“最优操作策略”说明</h3>
+                    <p>系统已自动为您应用了数学期望最高的 <strong>“动态价值投资策略”</strong>，请在游戏中按以下规则操作：</p>
+                    <ul style="margin: 10px 0 0 20px; font-size: 14px; color: rgba(255,255,255,0.9);">
+                        <li><strong>日常垫刀 (薅羊毛)</strong>：当抽卡次数距离 60 或 90 抽只差 10 抽以内时，务必垫满以获取返还奖励。</li>
+                        <li><strong>低价抄底 (冲刺200)</strong>：当您在强力池运气不佳(已投>100抽)且金铢富裕(>5万)时，请直接冲满200抽。这是获取专属副将最便宜的方式。</li>
+                        <li><strong>战令购买</strong>：默认为按需购买。仅在碎片不足时作为补充，报告中的高档位已包含战令收益。</li>
+                    </ul>
+                </div>
+
+                <!-- 全档位对比大表 -->
+                <div class="card">
+                    <h2>📊 年度收益全景推演</h2>
+                    <div class="table-responsive">
+                        <table class="comparison-table" id="comprehensive_table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" style="width: 100px; vertical-align: middle;">氪金档位</th>
+                                    <th rowspan="2" style="vertical-align: middle;">花费(年/月)<br><span class="th-sub">(元)</span></th>
+                                    <th rowspan="2" style="vertical-align: middle;">全图鉴<br><span class="th-sub">(概率)</span></th>
+                                    <th colspan="3" class="group-header">专属副将 (个)</th>
+                                    <th rowspan="2" style="vertical-align: middle;">总计抽数<br><span class="th-sub">(次)</span></th>
+                                    <th rowspan="2" style="vertical-align: middle;">获得武将<br><span class="th-sub">(总/歪)</span></th>
+                                    <th rowspan="2" style="vertical-align: middle;">获得龙骧之印<br><span class="th-sub">(个)</span></th>
+                                    <th rowspan="2" style="vertical-align: middle;">期末总资产<br><span class="th-sub">(折合金铢)</span></th>
+                                </tr>
+                                <tr>
+                                    <th class="sub-header">总计</th>
+                                    <th class="sub-header">200抽</th>
+                                    <th class="sub-header">兑换</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS 动态填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="hint" style="margin-top: 10px; text-align: right;">* 期末总资产：包含金铢余额及举才诏折算值</p>
+                </div>
+            </div>
+            
+            <!-- 初始占位 -->
+            <div class="results-area placeholder" id="placeholder">
+                <p>👈 输入当前资源，点击按钮查看您的年度规划</p>
+            </div>
+        </div>
+    </div>
+    <script src="simulation.js"></script>
+</body>
+</html>
